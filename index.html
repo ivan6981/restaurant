@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大雅無名麵攤臭豆腐 ｜ 酥脆多汁的深夜食堂</title>
+    <style>
+        /* CSS 變數：方便統一管理網站色彩與間距 */
+        :root {
+            --primary: #e67e22; 
+            --primary-dark: #d35400;
+            --secondary: #2c3e50;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --transition: all 0.3s ease;
+        }
+
+        /* 基礎設定 & 平滑滾動 */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Helvetica Neue', '微軟正黑體', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-main);
+            background-color: var(--light-bg);
+            line-height: 1.7;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 導航列：固定在頂部 + 毛玻璃效果 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            box-sizing: border-box;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* 主視覺區塊 (Hero Section) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('im2.png') center/cover no-repeat;
+            color: var(--white);
+            padding-top: 60px; 
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #eee;
+        }
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+        }
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.6);
+        }
+
+        /* 共用區塊設定 */
+        section {
+            padding: 6rem 5%;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* 品牌故事區塊 (圖文並排) */
+        .story-section {
+            background-color: var(--white);
+        }
+        .story-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .story-text {
+            flex: 1;
+        }
+        .story-text h2 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+        .story-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+        .story-text .highlight {
+            color: var(--primary-dark);
+            font-weight: bold;
+        }
+        .story-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .story-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 特點介紹 - 卡片式排版 */
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* 菜單區塊 */
+        .menu-section {
+            background-color: var(--white);
+        }
+        .menu-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .menu-category {
+            margin-bottom: 3rem;
+        }
+        .menu-category h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            border-left: 5px solid var(--primary);
+            padding-left: 15px;
+            margin-bottom: 1.5rem;
+        }
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 10px;
+        }
+        .menu-item-info h4 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+        .menu-item-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .menu-price {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+        }
+
+        /* 照片牆 (Grid) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 300px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            transition: bottom 0.3s ease;
+            box-sizing: border-box;
+        }
+        .gallery-item:hover .gallery-overlay {
+            bottom: 0;
+        }
+
+        /* 頁尾與聯絡資訊 */
+        footer {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+        .footer-section h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        .footer-section p {
+            color: #bdc3c7;
+            margin-bottom: 0.5rem;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+        }
+
+        /* 響應式設計：針對手機螢幕調整 */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1.2rem; }
+            .menu-list { grid-template-columns: 1fr; }
+            /* 在手機版讓圖文並排變成上下排列 */
+            .story-container { flex-direction: column; gap: 2rem; }
+            .story-image { order: -1; } /* 讓圖片在手機版顯示在文字上方 */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">大雅無名攤</div>
+        <div class="nav-links">
+            <a href="#story">關於我們</a>
+            <a href="#about">美味秘訣</a>
+            <a href="#menu">深夜菜單</a>
+            <a href="#gallery">實景照片</a>
+            <a href="#info">營業資訊</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>大雅無名麵攤臭豆腐</h1>
+            <p>外酥內嫩多汁，在地人激推的深夜銅板美食</p>
+            <a href="#menu" class="btn">查看菜單</a>
+        </div>
+    </header>
+
+    <section id="story" class="story-section">
+        <div class="story-container">
+            <div class="story-text">
+                <h2>沒有華麗的招牌，<br>卻亮在每個大雅人的心裡</h2>
+                <p>在繁華的學府路上，這裡沒有醒目的霓虹燈，只有每到傍晚便準時亮起的昏黃燈泡，以及那陣陣隨風飄散、讓人猛吞口水的熟悉香氣。</p>
+                <p>大雅國中正對面的這間無名麵攤，不僅僅是一個吃宵夜的地方，更是許多在地人共同的青春記憶。無論是剛補習完飢腸轆轆的學生，還是結束一天疲憊工作、深夜下班的晚歸人，只要看到那口翻騰的油鍋與冒著熱氣的湯鍋，心裡就踏實了一大半。</p>
+                <p>負責炸豆腐的阿嬤，總是俐落地翻動著金黃色的豆腐，每一塊都承載著歲月的痕跡與對美味的堅持。<span class="highlight">我們賣的不只是銅板美食，更是一份陪伴大雅人走過無數個夜晚的溫暖人情味。</span> 在這裡，點一盤外酥內嫩的臭豆腐，配上一碗熱騰騰的綜合湯，吃下的不僅是飽足，更是被療癒的深夜時光。</p>
+            </div>
+            <div class="story-image">
+                <img src="image.png" alt="深夜裡溫暖的麵攤">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">傳承三十年的美味秘訣</h2>
+        <div class="features-container">
+            <div class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h3>雙鍋油炸工法</h3>
+                <p>堅持使用兩鍋不同溫度的熱油。低溫先將豆腐內部炸透保持軟嫩，高溫再將外皮逼油炸至極致酥脆。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧄</div>
+                <h3>靈魂特調蒜醬</h3>
+                <p>獨門調製的台式蒜蓉醬汁，鹹甜適中，搭配剛起鍋的臭豆腐，香氣在嘴裡瞬間爆發。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🥬</div>
+                <h3>爽脆手工泡菜</h3>
+                <p>新鮮醃製的台式泡菜，酸甜解膩。老饕的吃法是把豆腐戳洞，塞滿泡菜與辣椒，一口咬下最過癮！</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">深夜暖胃菜單</h2>
+        <div class="menu-container">
+            
+            <div class="menu-category">
+                <h3>招牌必點</h3>
+                <div class="menu-list">
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>酥脆臭豆腐 (5塊)</h4>
+                            <p>附特製泡菜 / 可備註換小黃瓜絲</p>
+                        </div>
+                        <div class="menu-price">$50</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3>麵食與飯類</h3>
+                <div class="menu-list">
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>招牌陽春麵 (乾/湯)</h4>
+                            <p>淋上滿滿古早味肉燥，香氣四溢</p>
+                        </div>
+                        <div class="menu-price">$35</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>沙茶乾麵</h4>
+                            <p>特調沙茶醬拌麵，熟客最愛</p>
+                        </div>
+                        <div class="menu-price">時價</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>肉燥飯 (小)</h4>
+                            <p>肥瘦相間的滷肉，白飯殺手</p>
+                        </div>
+                        <div class="menu-price">$25</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3>暖胃湯品</h3>
+                <div class="menu-list">
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>綜合湯</h4>
+                            <p>包含大腸、粉腸、豬血、肝連，料多實在</p>
+                        </div>
+                        <div class="menu-price">時價</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>豬血湯</h4>
+                            <p>新鮮豬血搭配濃郁大骨湯頭</p>
+                        </div>
+                        <div class="menu-price">$25</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">誘人的消夜時光</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1582450871972-ab5ca641643d?auto=format&fit=crop&q=80&w=800" alt="酥脆臭豆腐">
+                <div class="gallery-overlay">
+                    <h4>金黃酥脆臭豆腐</h4>
+                    <p>剛起鍋的酥脆外皮</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&q=80&w=800" alt="古早味陽春麵">
+                <div class="gallery-overlay">
+                    <h4>古早味陽春麵</h4>
+                    <p>滿滿肉燥香氣</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=800" alt="排隊人潮">
+                <div class="gallery-overlay">
+                    <h4>熱鬧的深夜食堂</h4>
+                    <p>越晚越熱鬧的用餐人潮</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="info">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>大雅無名麵攤臭豆腐</h4>
+                <p>陪伴大雅人成長的在地老味道。我們沒有華麗的招牌，只有實在的食材與用心的料理。</p>
+            </div>
+            <div class="footer-section">
+                <h4>營業資訊</h4>
+                <p>📍 地址：428 台中市大雅區學府路275號</p>
+                <p> landmarks (大雅國中正對面)</p>
+                <p>⏰ 營業時間：17:10 – 23:30</p>
+                <p>📅 公休日：星期日</p>
+            </div>
+            <div class="footer-section">
+                <h4>點餐小秘訣</h4>
+                <p>現場分為「臭豆腐」與「麵攤」兩個點餐區域。臭豆腐請向炸台阿嬤點餐，麵類與湯品請向煮麵區點餐喔！</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 大雅無名麵攤臭豆腐. 此為網頁設計練習範例，非官方網站。</p>
+        </div>
+    </footer>
+
+</body>
+</html>
